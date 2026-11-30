@@ -1,0 +1,61 @@
+# Public redacted boot checks. Section headings below are editorial labels.
+
+## First boot of rebuilt V0, before optmem tuning and smoke test
+2026-11-18T01:44:24+09:00
+Linux 5.4.214-team-v0 x86_64
+#2 SMP Wed Nov 18 00:51:23 KST 2026
+<REDACTED_UUID>
+0
+73c1bf18579b05d3bd33f4fb54cf09f9a99f16f935609f80677f65e37c1af2d1  -
+40e6f8b06bce84057c93700109a318bd4e96db6a2d565c56481d8380c281e5a8  /boot/vmlinuz-5.4.214-team-v0
+73c1bf18579b05d3bd33f4fb54cf09f9a99f16f935609f80677f65e37c1af2d1  /boot/config-5.4.214-team-v0
+
+=== guest modules and service conditions ===
+Module                  Size  Used by
+Id=vboxadd.service
+ActiveState=inactive
+SubState=dead
+ConditionResult=no
+
+Id=vboxadd-service.service
+ActiveState=inactive
+SubState=dead
+ConditionResult=no
+
+=== networking and pending tuning ===
+lo               UNKNOWN        <REDACTED_MAC> <LOOPBACK,UP,LOWER_UP> 
+dummy0           DOWN           <REDACTED_MAC> <BROADCAST,NOARP> 
+enp0s3           UP             <REDACTED_MAC> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+net.core.optmem_max = 20480
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+
+=== root access availability ===
+SUDO_AVAILABLE=NO
+PASS: new V0 boot inspected
+
+## Resume boot after later VM restart; smoke test NOT repeated in this boot
+2026-11-18T13:17:57+09:00
+5.4.214-team-v0
+#2 SMP Wed Nov 18 00:51:23 KST 2026
+<REDACTED_UUID>
+0
+73c1bf18579b05d3bd33f4fb54cf09f9a99f16f935609f80677f65e37c1af2d1  -
+net.core.optmem_max = 20480
+Module                  Size  Used by
+Id=vboxadd.service
+ActiveState=inactive
+SubState=dead
+ConditionResult=no
+
+Id=vboxadd-service.service
+ActiveState=inactive
+SubState=dead
+ConditionResult=no
+9f02aa34e179d1b0185a27980dd5bafd0f2e6e59
+73c1bf18579b05d3bd33f4fb54cf09f9a99f16f935609f80677f65e37c1af2d1  .config
+40e6f8b06bce84057c93700109a318bd4e96db6a2d565c56481d8380c281e5a8  /boot/vmlinuz-5.4.214-team-v0
+BUILD_RECORDS
+-rw-rw-r-- 1 <USER> <USER>   239 11월 18 00:51 <GUEST_HOME>/v0-prep-logs/build-v0-perf-20261118-004939-jSDoh1/build-artifacts.sha256
+-rw-rw-r-- 1 <USER> <USER> 71925 11월 18 00:51 <GUEST_HOME>/v0-prep-logs/build-v0-perf-20261118-004939-jSDoh1/build.log
+-rw-rw-r-- 1 <USER> <USER>   824 11월 18 00:49 <GUEST_HOME>/v0-prep-logs/build-v0-perf-20261118-004939-jSDoh1/toolchain.txt

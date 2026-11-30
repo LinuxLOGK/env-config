@@ -1,0 +1,19 @@
+{
+  "image": "VI",
+  "release": "5.4.214-team-vi",
+  "source_commit": "fce5df76c6e9cd5d40f19775abbc7a7f9dabc593",
+  "config_sha256": "25eb2347b029b666453f9833d7cc68b56a525bd5ba6b25e0d8cf5549738b9992",
+  "image_sha256": "99b9d22181aceb2d3aba02bb12b6352c235b50caae66252c95ab3be760e2d559",
+  "build_exit_code": 0,
+  "install_exit_code": 0,
+  "full_measurement": {
+    "procedure": "v1.1",
+    "scope": "full",
+    "phase": "M",
+    "measured_boots": 10,
+    "trials_collected": 120,
+    "trials_qualifying": 110,
+    "running_release_config_and_image_hash_match_all_trials": true,
+    "tainted_all_trials": 0
+  }
+}

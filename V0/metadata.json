@@ -1,18 +1,39 @@
 {
-  "status": "V0 preparation complete; formal benchmarking not performed",
+  "status": "Built, installed, booted, smoke-tested and used in v1.1 full measurement",
   "v0_commit": "9f02aa34e179d1b0185a27980dd5bafd0f2e6e59",
   "kernel_release": "5.4.214-team-v0",
-  "config_sha256": "733c640517c41e80d9cb5ab03e6547945f7e2c0703ebe483785f125883d4eb45",
+  "kernel_build": "#2 SMP Wed Nov 18 00:51:23 KST 2026",
+  "config_sha256": "73c1bf18579b05d3bd33f4fb54cf09f9a99f16f935609f80677f65e37c1af2d1",
+  "image_sha256": "40e6f8b06bce84057c93700109a318bd4e96db6a2d565c56481d8380c281e5a8",
+  "config_verified_against": [
+    "source .config",
+    "installed config",
+    "embedded config",
+    "running /proc/config.gz"
+  ],
   "os": "Ubuntu 20.04.6 LTS",
   "architecture": "x86_64",
   "vcpus": 8,
+  "vcpu_policy": "Keep 8 vCPUs for all comparison kernels (measurement operator decision)",
+  "host_cpu": {
+    "model": "13th Gen Intel(R) Core(TM) i5-13600KF",
+    "physical_cores": 14,
+    "logical_processors": 20
+  },
+  "memory_configured_mib": 8192,
   "memory_total": "7.8Gi",
+  "swap_total": "2Gi",
   "toolchain": {
     "gcc": "9.4.0",
     "ld": "2.34",
     "make": "4.2.1",
     "python": "3.8.10"
   },
+  "build_warning_count": 6,
+  "virtualbox_version": "7.2.16",
+  "host_virtualization": "Direct VT-x; NEM fallback not observed in latest resume-boot VBox.log",
+  "tainted": 0,
+  "vbox_modules_loaded": false,
   "smoke_test": {
     "joined_group": "ff12::1234",
     "unjoined_group": "ff12::5678",
@@ -23,17 +44,48 @@
     "received_unjoined": 0,
     "pass": true,
     "cleanup_checked": true,
-    "performance_measurement": false
+    "tainted_after": 0,
+    "performance_measurement": false,
+    "membership_api": "IPV6_JOIN_GROUP",
+    "ipv6_multicast_all_explicitly_set": false,
+    "executed_script_sha256": {
+      "sh": "485b5b1928bce0523041c382baecf7b6f7794f865ce965960d85b9719faa3095",
+      "py": "e30fdcdd6328614e2ee0c6c12750316f5db8a676515e217ac1aa70e9af42add7"
+    },
+    "public_script_sha256": {
+      "sh": "b396372ff75d1fa22788d1a07ea6ce17a4bd06ab32811a5d51ecc362d6df4be8",
+      "py": "e30fdcdd6328614e2ee0c6c12750316f5db8a676515e217ac1aa70e9af42add7"
+    },
+    "public_script_change": "Removed one conversation-context comment; executable content unchanged"
   },
-  "optmem_max": 20480,
-  "host_virtualization": "NEM fallback observed in current VBox.log",
-  "formal_benchmark_pending": [
-    "host execution environment",
-    "optmem_max=262144 for W_B",
-    "VI/VIS pinned commits and feature/debug options",
-    "workload and repetitions"
-  ],
-  "verified_date": "2026-11-14",
+  "optmem_max": 262144,
+  "optmem_max_scope": "last verified smoke-test boot only; not persistent",
+  "resume_boot": {
+    "date": "2026-11-18",
+    "boot_id_changed": true,
+    "config_sha256": "73c1bf18579b05d3bd33f4fb54cf09f9a99f16f935609f80677f65e37c1af2d1",
+    "tainted": 0,
+    "vbox_modules_loaded": false,
+    "optmem_max": 20480,
+    "smoke_test_repeated": false
+  },
+  "verified_date": "2026-11-18",
   "boot_id_changed": true,
-  "public_logs_redacted": true
+  "public_logs_redacted": true,
+  "preparation_pending_as_of_2026_11_18": [
+    "host operating conditions",
+    "measurement tool/procedure review",
+    "pinned VL/VI/VIS commits and identical config",
+    "1024-group and performance runs"
+  ],
+  "full_measurement": {
+    "procedure": "v1.1",
+    "scope": "full",
+    "phase": "M",
+    "measured_boots": 10,
+    "trials_collected": 120,
+    "trials_qualifying": 118,
+    "running_release_config_and_image_hash_match_all_trials": true,
+    "tainted_all_trials": 0
+  }
 }

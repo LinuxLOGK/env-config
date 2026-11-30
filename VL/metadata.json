@@ -1,0 +1,19 @@
+{
+  "image": "VL",
+  "release": "5.4.214-team-vl",
+  "source_commit": "fce5df76c6e9cd5d40f19775abbc7a7f9dabc593",
+  "config_sha256": "60a30d4b5b1b18b26d808b748c86d4696a9dc9b162e423ab58e7223a3ba0aaa6",
+  "image_sha256": "c12a6fd2f920968cf79f8e0af6cd3c3f6ce2f6a9e09309a209aa541ce7d13801",
+  "build_exit_code": 0,
+  "install_exit_code": 0,
+  "full_measurement": {
+    "procedure": "v1.1",
+    "scope": "full",
+    "phase": "M",
+    "measured_boots": 10,
+    "trials_collected": 60,
+    "trials_qualifying": 60,
+    "running_release_config_and_image_hash_match_all_trials": true,
+    "tainted_all_trials": 0
+  }
+}

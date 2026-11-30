@@ -1,4 +1,7 @@
-Current Ubuntu 20.04 VirtualBox execution: NEM fallback observed.
-Source: VBox.log, last write <TIMESTAMP>
-HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
-NEM: Successfully set up partition
+# Current resume-boot host evidence; selected output only.
+00:00:05.319634 VirtualBox VM 7.2.16 r174877 win.amd64 (Aug 13 2026 19:50:41) release log
+00:00:05.319636 Log opened 2026-11-18T04:15:50.483576300Z
+00:00:06.277249 HM: Using VT-x implementation 3.0
+00:00:06.277300 HM: VT-x/AMD-V enable method: VirtualBox
+NEM_FALLBACK_MATCHES=0
+HypervisorPresent=False

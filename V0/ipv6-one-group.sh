@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Replacement smoke test; the prior session's macOS guide is not available here.
 set -Eeuo pipefail
 
 [[ $(uname -s) == Linux ]] || { echo 'FAIL: run inside the Linux guest' >&2; exit 1; }

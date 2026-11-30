@@ -1,0 +1,19 @@
+{
+  "image": "VIS",
+  "release": "5.4.214-team-vis",
+  "source_commit": "fce5df76c6e9cd5d40f19775abbc7a7f9dabc593",
+  "config_sha256": "cbb769a5cb8aba0df7e908e3fd4362d8e7fd6b197ae5959a99323ef2bc94aee7",
+  "image_sha256": "0f1a1e805dba2f7bf1eed12efec30829fbbe12f451cd9e3a89e1f5fd6a14eb46",
+  "build_exit_code": 0,
+  "install_exit_code": 0,
+  "full_measurement": {
+    "procedure": "v1.1",
+    "scope": "full",
+    "phase": "M",
+    "measured_boots": 10,
+    "trials_collected": 80,
+    "trials_qualifying": 73,
+    "running_release_config_and_image_hash_match_all_trials": true,
+    "tainted_all_trials": 0
+  }
+}

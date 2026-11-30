@@ -1,35 +1,99 @@
-+ cd <HOME>/linux-v0
-++ cat <HOME>/v0-prep-logs/<RUN_LOG_DIR>/expected-release.txt
-+ release=5.4.214-team-v0
-++ cat <HOME>/v0-prep-logs/<RUN_LOG_DIR>/original-release.txt
-+ old_release=<PREVIOUS_KERNEL>
-+ test 5.4.214-team-v0 = 5.4.214-team-v0
-++ uname -r
-+ test <PREVIOUS_KERNEL> = <PREVIOUS_KERNEL>
-++ git rev-parse HEAD
-+ test 9f02aa34e179d1b0185a27980dd5bafd0f2e6e59 = 9f02aa34e179d1b0185a27980dd5bafd0f2e6e59
-++ make -s kernelrelease LOCALVERSION=-team-v0
-+ test 5.4.214-team-v0 = 5.4.214-team-v0
-+ cmp .config <HOME>/v0-prep-logs/<RUN_LOG_DIR>/config.built
-+ for path in "/boot/vmlinuz-$release" "/boot/initrd.img-$release" "/boot/config-$release" "/boot/System.map-$release" "/lib/modules/$release"
-+ test '!' -e /boot/vmlinuz-5.4.214-team-v0
-+ test '!' -L /boot/vmlinuz-5.4.214-team-v0
-+ for path in "/boot/vmlinuz-$release" "/boot/initrd.img-$release" "/boot/config-$release" "/boot/System.map-$release" "/lib/modules/$release"
-+ test '!' -e /boot/initrd.img-5.4.214-team-v0
-+ test '!' -L /boot/initrd.img-5.4.214-team-v0
-+ for path in "/boot/vmlinuz-$release" "/boot/initrd.img-$release" "/boot/config-$release" "/boot/System.map-$release" "/lib/modules/$release"
-+ test '!' -e /boot/config-5.4.214-team-v0
-+ test '!' -L /boot/config-5.4.214-team-v0
-+ for path in "/boot/vmlinuz-$release" "/boot/initrd.img-$release" "/boot/config-$release" "/boot/System.map-$release" "/lib/modules/$release"
-+ test '!' -e /boot/System.map-5.4.214-team-v0
-+ test '!' -L /boot/System.map-5.4.214-team-v0
-+ for path in "/boot/vmlinuz-$release" "/boot/initrd.img-$release" "/boot/config-$release" "/boot/System.map-$release" "/lib/modules/$release"
-+ test '!' -e /lib/modules/5.4.214-team-v0
-+ test '!' -L /lib/modules/5.4.214-team-v0
-+ sha256sum /boot/vmlinuz-<PREVIOUS_KERNEL> /boot/initrd.img-<PREVIOUS_KERNEL> /boot/config-<PREVIOUS_KERNEL>
-+ cp /boot/grub/grub.cfg <HOME>/v0-prep-logs/<RUN_LOG_DIR>/grub.before.cfg
-+ sudo -v
-+ sudo make LOCALVERSION=-team-v0 modules_install
+# Public redacted install log. Final running taint here is PRE-REBOOT.
+STAGE: preflight
+2026-11-18T01:33:31+09:00
+.config: OK
+arch/x86/boot/bzImage: OK
+arch/x86/boot/bzImage: OK
+vmlinux: OK
+System.map: OK
+/etc/kernel/postinst.d/vboxadd: OK
+<GUEST_HOME>/v0-prep-logs/install-v0-perf-20261118-Zp0MEn/backup/<PRESERVED_KERNEL>.tar: OK
+<GUEST_HOME>/v0-prep-logs/install-v0-perf-20261118-Zp0MEn/backup/5.4.214-team-v0.tar: OK
+/boot/vmlinuz-<PRESERVED_KERNEL>: OK
+/boot/initrd.img-<PRESERVED_KERNEL>: OK
+/boot/config-<PRESERVED_KERNEL>: OK
+/boot/System.map-<PRESERVED_KERNEL>: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/arch/x86/crypto/aesni-intel.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/arch/x86/crypto/crc32-pclmul.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/arch/x86/crypto/crct10dif-pclmul.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/arch/x86/crypto/ghash-clmulni-intel.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/arch/x86/crypto/glue_helper.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/arch/x86/kernel/msr.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/crypto/cryptd.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/crypto/crypto_simd.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/acpi/video.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/ata/acard-ahci.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/ata/ahci.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/ata/ahci_platform.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/ata/libahci.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/ata/libahci_platform.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/ata/pata_acpi.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/char/lp.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/char/ppdev.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/firmware/efi/efi-pstore.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/gpu/drm/drm_kms_helper.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/gpu/drm/drm.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/gpu/drm/ttm/ttm.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/gpu/drm/vmwgfx/vmwgfx.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/hid/hid-generic.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/hid/hid.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/hid/usbhid/usbhid.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/i2c/algos/i2c-algo-bit.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/i2c/busses/i2c-piix4.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/input/input-leds.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/input/joydev.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/input/mouse/psmouse.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/input/serio/serio_raw.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/macintosh/mac_hid.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/net/ethernet/intel/e1000/e1000.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/parport/parport.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/parport/parport_pc.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/video/fbdev/core/fb_sys_fops.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/video/fbdev/core/syscopyarea.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/video/fbdev/core/sysfillrect.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/video/fbdev/core/sysimgblt.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/virt/vboxguest/vboxguest.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/drivers/xen/xen-privcmd.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/fs/autofs/autofs4.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/fs/binfmt_misc.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/fs/isofs/isofs.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/fs/nls/nls_iso8859-1.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/fs/pstore/ramoops.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/kernel/configs.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/lib/reed_solomon/reed_solomon.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/net/ipv4/netfilter/ip_tables.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/net/netfilter/x_tables.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/net/netfilter/xt_tcpudp.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/net/sched/sch_fq_codel.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/ac97_bus.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/core/seq/snd-seq.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/core/snd.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/core/snd-pcm.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/core/snd-seq-device.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/core/snd-timer.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/pci/ac97/snd-ac97-codec.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/pci/snd-intel8x0.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/kernel/sound/soundcore.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/misc/vboxguest.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/misc/vboxsf.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/misc/vboxvideo.ko: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.alias: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.alias.bin: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.builtin: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.builtin.alias.bin: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.builtin.bin: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.builtin.modinfo: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.dep: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.dep.bin: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.devname: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.order: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.softdep: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.symbols: OK
+/lib/modules/<PRESERVED_KERNEL>/modules.symbols.bin: OK
+STAGE: guest integration policy
+TEAM: skipped external Guest Additions build for 5.4.214-team-v0
+TEAM: skipped external Guest Additions build for 5.4.214-team-v0
+STAGE: modules install
   INSTALL arch/x86/crypto/aesni-intel.ko
   INSTALL arch/x86/crypto/crc32-pclmul.ko
   INSTALL arch/x86/crypto/crct10dif-pclmul.ko
@@ -69,14 +133,12 @@
   INSTALL drivers/video/fbdev/core/syscopyarea.ko
   INSTALL drivers/video/fbdev/core/sysfillrect.ko
   INSTALL drivers/video/fbdev/core/sysimgblt.ko
-  INSTALL drivers/virt/vboxguest/vboxguest.ko
   INSTALL drivers/xen/xen-privcmd.ko
   INSTALL fs/autofs/autofs4.ko
   INSTALL fs/binfmt_misc.ko
   INSTALL fs/isofs/isofs.ko
   INSTALL fs/nls/nls_iso8859-1.ko
   INSTALL fs/pstore/ramoops.ko
-  INSTALL kernel/configs.ko
   INSTALL lib/reed_solomon/reed_solomon.ko
   INSTALL net/ipv4/netfilter/ip_tables.ko
   INSTALL net/netfilter/x_tables.ko
@@ -92,7 +154,10 @@
   INSTALL sound/pci/snd-intel8x0.ko
   INSTALL sound/soundcore.ko
   DEPMOD  5.4.214-team-v0
-+ sudo make LOCALVERSION=-team-v0 install
+QUARANTINED misc/vboxguest.ko
+QUARANTINED misc/vboxvideo.ko
+QUARANTINED misc/vboxsf.ko
+STAGE: kernel install
 sh ./arch/x86/boot/install.sh 5.4.214-team-v0 arch/x86/boot/bzImage \
 	System.map "/boot"
 run-parts: executing /etc/kernel/postinst.d/dkms 5.4.214-team-v0 /boot/vmlinuz-5.4.214-team-v0
@@ -103,67 +168,50 @@ update-initramfs: Generating /boot/initrd.img-5.4.214-team-v0
 run-parts: executing /etc/kernel/postinst.d/unattended-upgrades 5.4.214-team-v0 /boot/vmlinuz-5.4.214-team-v0
 run-parts: executing /etc/kernel/postinst.d/update-notifier 5.4.214-team-v0 /boot/vmlinuz-5.4.214-team-v0
 run-parts: executing /etc/kernel/postinst.d/vboxadd 5.4.214-team-v0 /boot/vmlinuz-5.4.214-team-v0
-VirtualBox Guest Additions: Building the Guest Additions 7.2.16 modules for 
-kernel 5.4.214-team-v0.
-VirtualBox Guest Additions: Building the main module.
-VirtualBox Guest Additions: Makefile:205: arch/x86/boot/Makefile-footer.gmk: No 
-such file or directory
-make[2]: *** No rule to make target 'arch/x86/boot/Makefile-footer.gmk'.  Stop.
-VirtualBox Guest Additions: Look at /var/log/vboxadd-setup.log to find out what 
-went wrong
+TEAM: skipped external Guest Additions build for 5.4.214-team-v0
 run-parts: executing /etc/kernel/postinst.d/xx-update-initrd-links 5.4.214-team-v0 /boot/vmlinuz-5.4.214-team-v0
-I: /boot/initrd.img.old is now a symlink to initrd.img-<PREVIOUS_KERNEL>
-I: /boot/initrd.img is now a symlink to initrd.img-5.4.214-team-v0
 run-parts: executing /etc/kernel/postinst.d/zz-update-grub 5.4.214-team-v0 /boot/vmlinuz-5.4.214-team-v0
 Sourcing file `/etc/default/grub'
 Sourcing file `/etc/default/grub.d/init-select.cfg'
 Generating grub configuration file ...
 Found linux image: /boot/vmlinuz-5.4.214-team-v0
 Found initrd image: /boot/initrd.img-5.4.214-team-v0
-Found linux image: /boot/vmlinuz-<PREVIOUS_KERNEL>
-Found initrd image: /boot/initrd.img-<PREVIOUS_KERNEL>
-Found linux image: /boot/vmlinuz-<PREVIOUS_KERNEL>
-Found initrd image: /boot/initrd.img-<PREVIOUS_KERNEL>
+Found linux image: /boot/vmlinuz-5.4.214-team-v0.old
+Found initrd image: /boot/initrd.img-5.4.214-team-v0
+Found linux image: /boot/vmlinuz-<PRESERVED_KERNEL>
+Found initrd image: /boot/initrd.img-<PRESERVED_KERNEL>
+Found linux image: /boot/vmlinuz-<PRESERVED_KERNEL>
+Found initrd image: /boot/initrd.img-<PRESERVED_KERNEL>
 Found memtest86+ image: /boot/memtest86+.elf
 Found memtest86+ image: /boot/memtest86+.bin
 done
-+ test -s /boot/initrd.img-5.4.214-team-v0
-+ sudo update-grub
 Sourcing file `/etc/default/grub'
 Sourcing file `/etc/default/grub.d/init-select.cfg'
 Generating grub configuration file ...
 Found linux image: /boot/vmlinuz-5.4.214-team-v0
 Found initrd image: /boot/initrd.img-5.4.214-team-v0
-Found linux image: /boot/vmlinuz-<PREVIOUS_KERNEL>
-Found initrd image: /boot/initrd.img-<PREVIOUS_KERNEL>
-Found linux image: /boot/vmlinuz-<PREVIOUS_KERNEL>
-Found initrd image: /boot/initrd.img-<PREVIOUS_KERNEL>
+Found linux image: /boot/vmlinuz-<PRESERVED_KERNEL>
+Found initrd image: /boot/initrd.img-<PRESERVED_KERNEL>
+Found linux image: /boot/vmlinuz-<PRESERVED_KERNEL>
+Found initrd image: /boot/initrd.img-<PRESERVED_KERNEL>
 Found memtest86+ image: /boot/memtest86+.elf
 Found memtest86+ image: /boot/memtest86+.bin
 done
-+ cmp arch/x86/boot/bzImage /boot/vmlinuz-5.4.214-team-v0
-+ cmp System.map /boot/System.map-5.4.214-team-v0
-+ cmp .config /boot/config-5.4.214-team-v0
-+ test -s /boot/initrd.img-5.4.214-team-v0
-+ test -s /lib/modules/5.4.214-team-v0/modules.dep
-+ sha256sum -c <HOME>/v0-prep-logs/<RUN_LOG_DIR>/original-files.sha256
-/boot/vmlinuz-<PREVIOUS_KERNEL>: OK
-/boot/initrd.img-<PREVIOUS_KERNEL>: OK
-/boot/config-<PREVIOUS_KERNEL>: OK
-+ test -d /lib/modules/<PREVIOUS_KERNEL>
-+ grep --color=auto -F vmlinuz-5.4.214-team-v0 /boot/grub/grub.cfg
-	linux	/boot/vmlinuz-5.4.214-team-v0 root=UUID=<UUID> ro  quiet splash $vt_handoff
-		linux	/boot/vmlinuz-5.4.214-team-v0 root=UUID=<UUID> ro  quiet splash $vt_handoff
-		linux	/boot/vmlinuz-5.4.214-team-v0 root=UUID=<UUID> ro recovery nomodeset dis_ucode_ldr 
-+ grep --color=auto -F vmlinuz-<PREVIOUS_KERNEL> /boot/grub/grub.cfg
-		linux	/boot/vmlinuz-<PREVIOUS_KERNEL> root=UUID=<UUID> ro  quiet splash $vt_handoff
-		linux	/boot/vmlinuz-<PREVIOUS_KERNEL> root=UUID=<UUID> ro recovery nomodeset dis_ucode_ldr 
-+ lsinitramfs /boot/initrd.img-5.4.214-team-v0
-+ for driver in ahci libahci
-+ grep --color=auto -E '/ahci\.ko(\.(gz|xz|zst))?$' <HOME>/v0-prep-logs/<RUN_LOG_DIR>/initramfs.contents
+STAGE: verification
 usr/lib/modules/5.4.214-team-v0/kernel/drivers/ata/ahci.ko
-+ for driver in ahci libahci
-+ grep --color=auto -E '/libahci\.ko(\.(gz|xz|zst))?$' <HOME>/v0-prep-logs/<RUN_LOG_DIR>/initramfs.contents
-usr/lib/modules/5.4.214-team-v0/kernel/drivers/ata/libahci.ko
-+ printf 'PASS: V0 installed, original kernel preserved\n'
-PASS: V0 installed, original kernel preserved
+5.4.214-team-v0 SMP mod_unload modversions 
+5.4.214-team-v0 SMP mod_unload modversions 
+	menuentry 'Ubuntu, with Linux 5.4.214-team-v0' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.4.214-team-v0-advanced-<REDACTED_UUID>' {
+	menuentry 'Ubuntu, with Linux 5.4.214-team-v0 (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-5.4.214-team-v0-recovery-<REDACTED_UUID>' {
+	menuentry 'Ubuntu, with Linux <PRESERVED_KERNEL>' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-<PRESERVED_KERNEL>-advanced-<REDACTED_UUID>' {
+	menuentry 'Ubuntu, with Linux <PRESERVED_KERNEL> (recovery mode)' --class ubuntu --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-<PRESERVED_KERNEL>-recovery-<REDACTED_UUID>' {
+/boot/vmlinuz-<PRESERVED_KERNEL>: OK
+/boot/initrd.img-<PRESERVED_KERNEL>: OK
+/boot/config-<PRESERVED_KERNEL>: OK
+/boot/System.map-<PRESERVED_KERNEL>: OK
+40e6f8b06bce84057c93700109a318bd4e96db6a2d565c56481d8380c281e5a8  /boot/vmlinuz-5.4.214-team-v0
+2d40f49d3bfe9297f1f666d9ca8651bd92c3614c0354dd681ecb4ef4b98e4d8e  /boot/initrd.img-5.4.214-team-v0
+73c1bf18579b05d3bd33f4fb54cf09f9a99f16f935609f80677f65e37c1af2d1  /boot/config-5.4.214-team-v0
+BOOT_ID_UNCHANGED=<REDACTED_UUID>
+CURRENT_TAINT=12288
+PASS: measurement V0 installed; original kernel preserved; reboot pending
