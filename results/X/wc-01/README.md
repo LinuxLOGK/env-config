@@ -1,4 +1,4 @@
-# 같은 UDP 포트를 공유하는 IPv6 멀티캐스트 수신 소켓
+# W_C 추가 실험 · 같은 UDP 포트를 공유하는 IPv6 멀티캐스트 수신 소켓
 
 V0와 VIS에서 동일한 UDP 포트에 바인드한 여러 소켓이 멀티캐스트 패킷을 받을 때의 전달 정확성과 게스트의 패킷당 커널 CPU 비용을 비교했다. V0는 Linux 5.4.214 기준 커널이고, VIS는 인터페이스·소켓 가입 검색에 해시를 모두 적용한 커널이다.
 
@@ -83,6 +83,6 @@ VIS에서도 기능 검증을 실행한다. 비교할 때는 `--phase compare`�
 | [`bench/mc6bench.c`](../../../bench/wc/bench/mc6bench.c) | `09261d13945d82e766a8d52bec5ff6085dbbfa3b407bf56b0d7003891567abb0` |
 | [`bench/netns.sh`](../../../bench/wc/bench/netns.sh) | `984d70f9749d0e257f9396cbe70876f0d1e6f85b8b19dfa19bf17e68b895fdf9` |
 | [`run-wc.py`](../../../bench/wc/run-wc.py) | `84a596e74a5343dca8c358cd3ffe98e7d9a138c31d66aa83df0ce2c055d951b0` |
-| [`prepare-wc-public.py`](../../../bench/wc/prepare-wc-public.py) | `cf56c6d3a4f163a2dce6896158fbc703518c468ae732199a947612feda486a1c` |
+| [`prepare-wc-public.py`](../../../bench/wc/prepare-wc-public.py) | `1ce3e46b3ac6bda37a1ebfdf8a77767a3b2f8f664a699577409099e847256fa8` |
 
 이 README와 회차별 JSONL은 이 폴더에서 `sha256sum -c SHA256SUMS`로 확인할 수 있다. 각 레코드의 `raw_sha256`은 비공개 원본 한 회차의 해시다. 커널·바이너리·실행기의 해시는 공개 JSONL의 해당 필드에 수록했다.

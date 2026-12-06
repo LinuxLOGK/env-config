@@ -147,7 +147,7 @@ def matched_rows(rows):
 
 def report(rows, sources, dataset, returned=False):
     lines = [
-        "# 같은 UDP 포트를 공유하는 IPv6 멀티캐스트 수신 소켓",
+        "# W_C 추가 실험 · 같은 UDP 포트를 공유하는 IPv6 멀티캐스트 수신 소켓",
         "",
         "V0와 VIS에서 동일한 UDP 포트에 바인드한 여러 소켓이 멀티캐스트 패킷을 받을 때의 "
         "전달 정확성과 게스트의 패킷당 커널 CPU 비용을 비교했다. "

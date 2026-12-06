@@ -2,6 +2,20 @@
 
 측정 절차서(`../procedure/README.md`)를 실행하는 도구 모음입니다.
 
+## W_C · 여러 수신 소켓이 같은 UDP 포트를 공유하는 실험
+
+W_C는 그룹마다 지정된 소켓 하나가 받는 `split`과 네 소켓이 같은 패킷을 각각 받는 `all`을 시험합니다. 송신 순번과 수신 소켓을 함께 기록해 전달 중복과 누락을 확인합니다. [W_C 소스](wc/bench/mc6bench.c) · [실행기](wc/run-wc.py) · [측정 결과](../results/X/wc-01/README.md)
+
+아래 명령은 저장소 루트에서 시작합니다. V0로 부팅한 측정 VM에서 두 모드를 10초씩 검증하는 예입니다.
+
+```bash
+cd bench/wc
+gcc -std=gnu11 -O2 -Wall -Wextra -pthread -o bench/mc6bench bench/mc6bench.c -lm
+sudo python3 run-wc.py --image V0 --phase smoke --rep 1 --rate 1000 --out /var/tmp/wc-check
+```
+
+## W_A·W_B 측정 도구
+
 | 파일 | 역할 |
 |---|---|
 | `mc6bench.c` | 측정 1회: W_A/W_B 가입 → 고정 송신률 송신 → 수신·검증 → CPU·손실·지연 계산 → JSON 한 줄 |
